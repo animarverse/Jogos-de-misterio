@@ -97,3 +97,24 @@ if ('IntersectionObserver' in window) {
     }, { threshold: 0.15 });
     hideZones.forEach(z => z && zoneIO.observe(z));
 })();
+
+/* ---------- Eventos para o Microsoft Clarity (funil: oferta vista → clique no checkout) ---------- */
+(() => {
+    const clarity = (...args) => { try { window.clarity && window.clarity(...args); } catch (e) {} };
+    $$('[data-checkout]').forEach(a => a.addEventListener('click', () => {
+        const onde = a.closest('#sticky-buy') ? 'barra_fixa'
+            : a.closest('.site-header') ? 'topo'
+            : a.closest('#oferta') ? 'oferta'
+            : a.closest('.last') ? 'final'
+            : a.closest('.hero') ? 'hero' : 'meio';
+        clarity('set', 'botao_checkout', onde);
+        clarity('event', 'clique_checkout');
+    }));
+    const oferta = $('#oferta');
+    if (oferta && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) { clarity('event', 'viu_oferta'); io.disconnect(); }
+        }, { threshold: 0.3 });
+        io.observe(oferta);
+    }
+})();
