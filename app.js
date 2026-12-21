@@ -144,3 +144,20 @@ if ('IntersectionObserver' in window) {
     $$('#volta [data-fecha]').forEach(b => b.addEventListener('click', () => d.close()));
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
 })();
+
+/* ---------- Meta Pixel: ViewContent (o Pixel carrega pelo GTM, então espera o fbq existir) ---------- */
+(() => {
+    let tries = 0;
+    const send = () => {
+        if (typeof window.fbq === 'function') {
+            window.fbq('track', 'ViewContent', {
+                content_ids: ['ia83zhp'],
+                content_name: 'Silêncio na Estação',
+                content_type: 'product',
+                value: 29.90,
+                currency: 'BRL'
+            });
+        } else if (++tries < 40) setTimeout(send, 250);
+    };
+    send();
+})();
