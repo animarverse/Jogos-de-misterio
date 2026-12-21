@@ -54,7 +54,7 @@ img.style.cursor = 'zoom-in';
 img.addEventListener('click', openSample);
 
 const texts = {
-    legal: ['Informações da compra', 'Silêncio na Estação é um produto digital composto por quatro arquivos em PDF. O preço promocional atual é R$ 29,90; o preço regular previsto após a promoção é R$ 59,90. O pagamento é processado pela Cakto, onde você confere o produto, o valor, os dados do vendedor e as condições antes de concluir. A liberação do conteúdo ocorre por e-mail após a aprovação do pagamento. Você pode solicitar reembolso em até 7 dias após a compra.'],
+    legal: ['Informações da compra', 'Silêncio na Estação é um produto digital composto por quatro arquivos em PDF. O preço promocional atual é R$ 19,90; o preço regular previsto após a promoção é R$ 59,90. O pagamento é processado pela Cakto, onde você confere o produto, o valor, os dados do vendedor e as condições antes de concluir. A liberação do conteúdo ocorre por e-mail após a aprovação do pagamento. Você pode solicitar reembolso em até 7 dias após a compra.'],
     privacy: ['Privacidade', 'Esta página não solicita dados pessoais nem dados de cartão. Ao clicar em comprar, você acessa o checkout da Cakto, onde informa os dados necessários à compra. Consulte a política de privacidade da plataforma no checkout. A hospedagem desta página pode registrar dados técnicos de acesso.']
 };
 $$('[data-modal]').forEach(b => b.addEventListener('click', () => {
@@ -154,7 +154,7 @@ if ('IntersectionObserver' in window) {
                 content_ids: ['ia83zhp'],
                 content_name: 'Silêncio na Estação',
                 content_type: 'product',
-                value: 29.90,
+                value: 19.90,
                 currency: 'BRL'
             });
         } else if (++tries < 40) setTimeout(send, 250);
